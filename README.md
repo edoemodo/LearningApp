@@ -8,7 +8,7 @@
 The project that I want to propose is a **gamified academic learning application**. This application accomodates learning activities, such as:
  - reading comprehension exercises
  - quizzes
- - flashcards) 
+ - flashcards 
  
 
 #### Possible features to encourage learning
@@ -22,5 +22,11 @@ These features aim to encourage users to collect experience points and learn mor
 The target users for this app are primarily students and professionals who wish to learn a certain topic, but in a gamified, fun twist. I do believe that this app can be used by just about anybody who wishes to learn in a fun way. 
 
 #### Why is this project of interest to me?
-This project appeals to me as I often find myself struggling to focus on my readings when learning, both in class and outside of class. A solution that I believe can help me in this problem is by gamifying learning through this app. I was initially inspired by Duolingo, which is an app I used to learn new languages. I was surprised by how much I was able to commit to learning a language, given that I am a lazy person. I thank their gamified interface for this
+This project appeals to me as I often find myself struggling to focus on my readings when learning, both in class and outside of class. A solution that I believe can help me in this problem is by gamifying learning through this app. I was initially inspired by Duolingo, which is an app I used to learn new languages. I was surprised by how much I was able to commit to learning a language, given that I am a lazy person. I thank their gamified interface for this.
+
+
+### User stories
+- As a user, I want to be able to level up my character as I complete more tasks.
+- As a user, I want to be able to track my performance at each learning activity.
+- As a user, I want ot be able to view the list of learning activities that I have completed.
 
