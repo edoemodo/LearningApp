@@ -8,22 +8,22 @@ package model;
 public class LearningActivity {
     // Difficulty: 1 = easy, 2 = medium, 3 = hard.
 
-    private final int difficulty;
-    private final String title;
-    private final String topic;
-    private final int score;
-    private final int maxScore;
+    private int difficulty;
+    private String title;
+    private String topic;
+    private int score;
+    private int maxScore;
 
     
     // EFFECTS: constructs a completed activity with title,
     // topic, score, maxScore, and difficulty
 
     public LearningActivity(String title, String topic, int score, int maxScore, int difficulty) {
-        this.title = title;
-        this.topic = topic;
-        this.score = score;
-        this.maxScore = maxScore;
-        this.difficulty = difficulty;
+        setTitle(title);
+        setTopic(topic);
+        setScore(score);
+        setMaxScore(maxScore);
+        setDifficulty(difficulty);
     }
 
     public String getTitle() {
@@ -46,11 +46,31 @@ public class LearningActivity {
         return difficulty;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setTopic(String topic) {
+        this.topic = topic;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public void setMaxScore(int maxScore) {
+        this.maxScore = maxScore;
+    }
+
+    public void setDifficulty(int difficulty) {
+        this.difficulty = difficulty;
+    }
+
     // EFFECTS: returns XP earned for this activity based on score% and difficulty.
     // - base = round(100 * (score / maxScore))
     // - multiplier: easy=0.8, medium=1.0, hard=1.25
     // - plus small bonus tiers: +10 if score% >= 90, else +0
-    // The total computed earned XP is the sum of all these values.
+    // The total computed earned XP is base * multiplier + bonus
     //
     public int computeEarnedXp() {
         double scoreRatio = ((double) score) / maxScore;
