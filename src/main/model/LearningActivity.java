@@ -46,6 +46,15 @@ public class LearningActivity {
         return difficulty;
     }
 
+    // EFFECTS: returns XP earned for this activity based on score% and difficulty.
+    // - base = round(100 * (score / maxScore))
+    // - multiplier: easy=0.8, medium=1.0, hard=1.25
+    // - plus small bonus tiers: +10 if score% >= 90, else +0
+    //
+    public int computeEarnedXp() {
+        return 0; //stub
+    }
+
     
 
 }
