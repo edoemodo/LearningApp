@@ -8,11 +8,11 @@ package model;
 public class LearningActivity {
     // Difficulty: 1 = easy, 2 = medium, 3 = hard.
 
-    private int difficulty;
-    private String title;
-    private String topic;
-    private int score;
-    private int maxScore;
+    protected int difficulty;
+    protected String title;
+    protected String topic;
+    protected int score;
+    protected int maxScore;
 
     
     // EFFECTS: constructs a completed activity with title,
@@ -24,6 +24,15 @@ public class LearningActivity {
         setScore(score);
         setMaxScore(maxScore);
         setDifficulty(difficulty);
+    }
+
+    // MODIFIES: this
+    protected void setResult(int newScore, int newMaxScore) {
+        if (newMaxScore < 1) newMaxScore = 1;
+        if (newScore < 0) newScore = 0;
+        if (newScore > newMaxScore) newScore = newMaxScore;
+        this.maxScore = newMaxScore;
+        this.score = newScore;
     }
 
     // EFFECTS: returns the learning activity's title
@@ -56,7 +65,7 @@ public class LearningActivity {
     public void setTitle(String title) {
         this.title = title;
     }
-    
+
     // MODIFIES: this
     // EFFECTS: sets the activity's topic to the new, given topic
     public void setTopic(String topic) {
