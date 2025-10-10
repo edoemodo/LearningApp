@@ -1,6 +1,5 @@
 package model;
 
-
 // Represents the user's progression (level and XP)
 // Threshold for levelling up will increase as their level increases
 
@@ -18,6 +17,7 @@ public class UserProfile {
     public int getLevel() { 
         return level; 
     }
+    
     public int getXp() { 
         return xp; 
     }
