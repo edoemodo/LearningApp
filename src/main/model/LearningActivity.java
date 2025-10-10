@@ -28,9 +28,15 @@ public class LearningActivity {
 
     // MODIFIES: this
     protected void setResult(int newScore, int newMaxScore) {
-        if (newMaxScore < 1) newMaxScore = 1;
-        if (newScore < 0) newScore = 0;
-        if (newScore > newMaxScore) newScore = newMaxScore;
+        if (newMaxScore < 1) {
+            newMaxScore = 1;
+        }
+        if (newScore < 0) {
+            newScore = 0;
+        }
+        if (newScore > newMaxScore) {
+            newScore = newMaxScore;
+        }
         this.maxScore = newMaxScore;
         this.score = newScore;
     }

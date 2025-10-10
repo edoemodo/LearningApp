@@ -16,12 +16,16 @@ public class Question extends LearningActivity {
     // sets score = 0 (not answered yet), maxScore = 1 (single question)
     public Question(String prompt, String answer, String topic, int difficulty, String passage) {
         super(
-            (prompt == null || prompt.trim().isEmpty()) ? "Question" : ("Q: " + prompt.trim()),
-            (topic == null || topic.trim().isEmpty()) ? "General" : topic.trim(),
-            0, 1, difficulty
+                (prompt == null || prompt.trim().isEmpty()) ? "Question" : ("Q: " + prompt.trim()),
+                (topic == null || topic.trim().isEmpty()) ? "General" : topic.trim(),
+                0, 1, difficulty
         );
-        if (answer == null) answer = "";
-        if (passage == null) passage = "";
+        if (answer == null) { 
+            answer = "";
+        }
+        if (passage == null) {
+            passage = "";
+        }
         this.correctAnswer = answer.trim();
         this.passage = passage.trim();
     }   
