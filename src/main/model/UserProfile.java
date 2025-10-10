@@ -17,27 +17,35 @@ public class UserProfile {
     public int getLevel() { 
         return level; 
     }
-    
+
     public int getXp() { 
         return xp; 
     }
 
     // REQUIRES: deltaXp >= 0.
     // MODIFIES: this
-    // EFFECTS: adds XP and performs level-ups as needed.
-     
+    // EFFECTS: adds XP and performs level-ups
     public void gainXp(int deltaXp) {
-        //stub
+        if (deltaXp < 0) {
+            System.out.println("XP cannot be negative");
+            return;
+        }
+        xp += deltaXp;
+        
+        while (xp >= thresholdFor(level)) {
+            xp -= thresholdFor(level);
+            level += 1;
+        }
     }
 
     // EFFECTS: returns XP needed to reach the next level from current state. 
     public int xpToNextLevel() {
-        return 0;
+        return thresholdFor(level) - xp;
     }
 
-    // determines the XP threshold for a given level. 
+    // determines the XP threshold for a given level
     public int thresholdFor(int lvl) {
-        return 0;
+        return lvl * 100;
     }
 
 }
