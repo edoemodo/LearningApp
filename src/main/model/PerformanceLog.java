@@ -22,9 +22,9 @@ public class PerformanceLog {
     // MODIFIES: this
     // EFFECTS: adds the activity to the end of the log.   
     public void addActivity(LearningActivity activity) {
-        if(activity == null){
+        if (activity == null) {
             System.out.println("Activity cannot be null");
-        }else{
+        } else {
             activities.add(activity);
         }
         
@@ -38,7 +38,7 @@ public class PerformanceLog {
     // EFFECTS: returns total XP across all activities using each activity's computeEarnedXp().
     public int totalXp() {
         int total = 0;
-        for (LearningActivity a : activities){
+        for (LearningActivity a : activities) {
             total += a.computeEarnedXp();
         }
         return total;
@@ -46,12 +46,12 @@ public class PerformanceLog {
     
     // EFFECTS: returns a new list of activities matching the topic
     public List<LearningActivity> filterByTopic(String topic) {
-        if (topic == null){
+        if (topic == null) {
             System.out.println("Topic required");
         }
         List<LearningActivity> out = new ArrayList<>();
-        for (LearningActivity a : activities){
-            if(a.getTopic().equalsIgnoreCase(topic)){
+        for (LearningActivity a : activities) {
+            if (a.getTopic().equalsIgnoreCase(topic)) {
                 out.add(a);
             }
         }

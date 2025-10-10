@@ -30,14 +30,17 @@ public class LearningActivity {
     public String getTitle() {
         return title;
     }
+
     // EFFECTS: returns the learning activity's topic
     public String getTopic() {
         return topic;
     }
+
     // EFFECTS: returns the learning activity's score
     public int getScore() { 
         return score;
     }
+
     // EFFECTS: returns the learning activity's max score
     public int getMaxScore() { 
         return maxScore;
@@ -53,6 +56,7 @@ public class LearningActivity {
     public void setTitle(String title) {
         this.title = title;
     }
+    
     // MODIFIES: this
     // EFFECTS: sets the activity's topic to the new, given topic
     public void setTopic(String topic) {
