@@ -3,14 +3,15 @@ package model;
 
 // One of the learning activities. Answering the question 
 // completes the learning activity. 
-public class Question extends LearningActivity{
+public class Question extends LearningActivity {
     private String correctAnswer;
 
     // MODIFIES: this
     // EFFECTS: constructs a Question with the given prompt, correct answer, topic, and difficulty
     // sets score = 0 (not answered yet), maxScore = 1 (single question)
     public Question(String prompt, String answer, String topic, int difficulty) {
-        super(prompt == null || prompt.trim().isEmpty() ? "Question" : ("Q: " + prompt.trim()), (topic == null ||topic.trim().isEmpty()) ? "General" : topic.trim() , 0, 1, difficulty);
+        super(prompt == null || prompt.trim().isEmpty() ? "Question" : ("Q: " + prompt.trim()), 
+                (topic == null || topic.trim().isEmpty()) ? "General" : topic.trim(), 0, 1, difficulty); 
         if (answer == null) {
             answer = "";
         }
@@ -53,5 +54,7 @@ public class Question extends LearningActivity{
         setResult(ok ? 1 : 0, 1);
         return computeEarnedXp();
     }
+
+    
 
 }
