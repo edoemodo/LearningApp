@@ -26,42 +26,53 @@ public class LearningActivity {
         setDifficulty(difficulty);
     }
 
+    // EFFECTS: returns the learning activity's title
     public String getTitle() {
         return title;
     }
-
+    // EFFECTS: returns the learning activity's topic
     public String getTopic() {
         return topic;
     }
-
+    // EFFECTS: returns the learning activity's score
     public int getScore() { 
         return score;
     }
-
+    // EFFECTS: returns the learning activity's max score
     public int getMaxScore() { 
         return maxScore;
     }
 
+    // EFFECTS: returns the learning activity's difficulty
     public int getDifficulty() {
         return difficulty;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets the activity's title to the new, given title
     public void setTitle(String title) {
         this.title = title;
     }
-
+    // MODIFIES: this
+    // EFFECTS: sets the activity's topic to the new, given topic
     public void setTopic(String topic) {
         this.topic = topic;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets the activity's score to the new, given score
     public void setScore(int score) {
         this.score = score;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets the activity's max score to the new, given max score
     public void setMaxScore(int maxScore) {
         this.maxScore = maxScore;
     }
 
+    // MODIFIES: this
+    // EFFECTS: sets the activity's difficulty to the new, given difficulty
     public void setDifficulty(int difficulty) {
         this.difficulty = difficulty;
     }
