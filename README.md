@@ -27,8 +27,8 @@ This project appeals to me as I often find myself struggling to focus on my read
 
 ### User stories
 
-- As a user, I want to be able to track my performance at each learning activity. (By being able to add completed activities into a list)
-- As a user, I want to be able to view the list of learning activities that I have completed to review my learning history.
-- As a user, I want to be able to gain experience and level up my character as I complete more tasks.
+- As a user, I want to view the list of all completed learning activities so that I can track my performance.
+- As a user, I want to be able to complete learning activities and add them to the list of completed activities.
+- As a user, I want to be able to gain experience and level up my character as I complete more learning activities.
 - As a user, I want to be able to browse available learning topics.
 
