@@ -76,7 +76,7 @@ public class TestQuestion {
         assertEquals(110, earned);
         assertEquals(1, medium.getScore());
     }
-    
+
     @Test
     void testHardDifficultyXp() {
         Question hard = new Question("1+1=?", "2", "Math", 3);
@@ -96,6 +96,12 @@ public class TestQuestion {
     void testConstructorTopicBlankDefaultsToGeneral() {
         Question q = new Question("Any", "a", "", 2);
         assertEquals("General", q.getTopic());
+    }
+
+    @Test
+    void testConstructorPassageNull() {
+        Question q = new Question("Any", "a", "Topic", 2, null);
+        assertEquals("", q.getPassage()); 
     }
 
 
