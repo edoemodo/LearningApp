@@ -3,6 +3,8 @@ package model;
 
 import java.util.*;
 
+// Collects LearningActivity objects and provides stats, such as totalXp
+
 public class PerformanceLog {
     private List<LearningActivity> activities;
 
