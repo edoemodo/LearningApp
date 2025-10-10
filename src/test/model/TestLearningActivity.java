@@ -74,6 +74,22 @@ public class TestLearningActivity {
         assertEquals(111, testActivity.computeEarnedXp());
     }
 
+    @Test
+    void testSetResultClampsLow() {
+        LearningActivity la = new LearningActivity("T", "Top", 5, 10, 2);
+        la.setResult(-5, 0);
+        assertEquals(1, la.getMaxScore());
+        assertEquals(0, la.getScore());
+    }
+
+    @Test
+    void testSetResultClampsHigh() {
+        LearningActivity la = new LearningActivity("T", "Top", 0, 1, 2);
+        la.setResult(10, 3);
+        assertEquals(3, la.getMaxScore());
+        assertEquals(3, la.getScore());
+    }
+
 
 
 }
