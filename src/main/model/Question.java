@@ -10,13 +10,20 @@ public class Question extends LearningActivity{
     // EFFECTS: constructs a Question with the given prompt, correct answer, topic, and difficulty
     // sets score = 0 (not answered yet), maxScore = 1 (single question)
     public Question(String prompt, String answer, String topic, int difficulty) {
-        super(answer, topic, difficulty, difficulty, difficulty);
-        //stub
+        super(prompt == null || prompt.trim().isEmpty() ? "Question" : ("Q: " + prompt.trim()), (topic == null ||topic.trim().isEmpty()) ? "General" : topic.trim() , 0, 1, difficulty);
+        if (answer == null) {
+            answer = "";
+        }
+        this.correctAnswer = answer.trim();
     }
 
     // EFFECTS: returns the question prompt for display
     public String getPrompt() {
-        return null;
+
+        if (title.startsWith("Q: ")) {
+            return title.substring(3);
+        }
+        return title;
     }
 
     public String getCorrectAnswer() { 
@@ -25,7 +32,14 @@ public class Question extends LearningActivity{
 
     /** Returns true if submitted matches (case-insensitive, trimmed). */
     public boolean isCorrect(String submitted) {
-        return false; //STUB
+        if (submitted == null) {
+            return false;
+        }
+        String s = submitted.trim();
+        if (s.isEmpty()) {
+            return false;
+        }
+        return correctAnswer.equalsIgnoreCase(submitted.trim());
     }
 
 
@@ -35,7 +49,9 @@ public class Question extends LearningActivity{
     // If correct, sets score = 1, otherwise 0.
     // returns the XP earned from computeEarnedXp().
     public int answer(String submitted) {
-        return 0;
+        boolean ok = isCorrect(submitted);
+        setResult(ok ? 1 : 0, 1);
+        return computeEarnedXp();
     }
 
 }
