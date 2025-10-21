@@ -1,9 +1,7 @@
 package model;
 
-/**
- * This class represents a learning activity a user completes (can be a quiz, reading, flashcards).
- *
- */
+//This class represents a learning activity a user completes (can be a quiz, reading, flashcards).
+
 
 public class LearningActivity {
     // Difficulty: 1 = easy, 2 = medium, 3 = hard.

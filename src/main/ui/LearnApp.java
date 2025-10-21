@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import model.LearningActivity;
 import model.PerformanceLog;
 import model.Question;
 import model.UserProfile;
 
+@ExcludeFromJacocoGeneratedReport
 public class LearnApp {
    
     private final Scanner in;
@@ -258,7 +260,6 @@ public class LearnApp {
         }
         return false;
     }
-    
 
     // EFFECTS: prints msg and returns a line of user input (may be empty)
     private String prompt(String msg) {
