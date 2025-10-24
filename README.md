@@ -1,9 +1,5 @@
 # My Personal Project
 
-## Phase 0 
-
-### Task 2
-
 #### Overview
 The project that I want to propose is a **gamified academic learning application**. This application accomodates learning activities, such as:
  - reading comprehension exercises
@@ -32,3 +28,7 @@ This project appeals to me as I often find myself struggling to focus on my read
 - As a user, I want to be able to gain experience and level up my character as I complete more learning activities.
 - As a user, I want to be able to browse available learning topics.
 
+### Additional user stories, per phase 2
+
+- As a user, I want to have the option to save my current learning progress and user profile to a file.
+- As a user, I want to have the option to load my previous learning progress and user profile so I can resume where I left off.
