@@ -88,6 +88,12 @@ class TestJsonWriter {
         }
     }
 
+    @Test
+    void testWriterGetDestination() {
+        String path = "./data/getDest_learn.json";
+        JsonWriter w = new JsonWriter(path);
+        assertEquals(path, w.getDestination());
+    }
 
 
 
