@@ -56,6 +56,7 @@ public class PerformanceLog {
         return out;
     }
 
+    // EFFECTS: returns a JSON object representing this performance log
     public JSONObject toJson() {
         JSONArray arr = new JSONArray();
         for (LearningActivity a : activities) {      

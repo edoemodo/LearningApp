@@ -54,11 +54,13 @@ public class UserProfile {
         return thresholdFor(level) - xp;
     }
 
-    // determines the XP threshold for a given level
+    // EFFECTS: determines the XP threshold for a given level
     public int thresholdFor(int lvl) {
         return lvl * 100;
     }
 
+    // EFFECTS: returns a JSON object representing this user profile,
+    // including the current level and xp fields.
     public JSONObject toJson() {
         JSONObject o = new JSONObject();
         o.put("level", getLevel());

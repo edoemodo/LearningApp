@@ -126,6 +126,8 @@ public class LearningActivity {
         return (int) Math.round(baseScore * multiplier) + bonus;
 
     }
+    
+    // EFFECTS: returns a JSON object representing this learning activity
 
     public JSONObject toJson() {
         JSONObject o = new JSONObject();
