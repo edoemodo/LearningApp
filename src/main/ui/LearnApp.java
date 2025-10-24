@@ -5,14 +5,17 @@ import java.util.List;
 import java.util.Scanner;
 
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+import model.LearnState;
 import model.LearningActivity;
 import model.PerformanceLog;
 import model.Question;
 import model.UserProfile;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 @ExcludeFromJacocoGeneratedReport
 public class LearnApp {
-   
+    private static final String SAVE_FILE = "./data/learn_state.json";
     private final Scanner in;
     private final PerformanceLog log;
     private final UserProfile profile;
@@ -26,29 +29,52 @@ public class LearnApp {
         pullQuestions();
     }
 
+    // EFFECTS: welcomes user and calls showMenu 
+    // MODIFIES: this
     public void run() {
         boolean running = true;
         System.out.println("Welcome to the Gamified Learning App!");
         while (running) {
             showMenu();
-            String choice = prompt("Choose an option: ").trim(); 
-            if (choice.equals("1")) {
-                listCompletedActivities();
-            } else if (choice.equals("2")) {
-                showProfile();
-            } else if (choice.equals("3")) {
-                browseTopics();
-            } else if (choice.equals("4")) {
-                answerAQuestion();
-            } else if (choice.equalsIgnoreCase("q")) {
-                running = false;
-            } else {
-                System.out.println("Unknown option.");
-            }
+            running = handleChoice(prompt("Choose an option: ").trim());
         }
         System.out.println("Goodbye!");
     }
-    
+
+    // MODIFIES: this
+    // EFFECTS: handles one menu selection and returns whether the app should keep
+    // running
+    private boolean handleChoice(String choice) {
+        switch (choice.toLowerCase()) {
+            case "1": listCompletedActivities();
+                break;
+            case "2": showProfile();
+                break;
+            case "3": browseTopics();
+                break;
+            case "4": answerAQuestion();
+                break;
+            case "s": saveState();
+                break;
+            case "l": loadState();
+                break;
+            case "q":
+                return confirmQuit();
+            default:
+                System.out.println("Unknown option.");
+        }
+        return true;
+    }
+
+    // EFFECTS: prompts to save before quitting; returns false to end program
+    private boolean confirmQuit() {
+        String ans = prompt("Save before quitting? (y/N): ").trim();
+        if (ans.equalsIgnoreCase("y")) {
+            saveState();
+        }
+        return false;
+    }
+
     // EFFECTS: prints the main menu options
     private void showMenu() {
         System.out.println();
@@ -56,10 +82,13 @@ public class LearnApp {
         System.out.println("2) Show profile (level & XP)");
         System.out.println("3) Browse topics (available in app)");
         System.out.println("4) Answer a question");
+        System.out.println("S) Save progress");
+        System.out.println("L) Load progress");
         System.out.println("Q) Quit");
     }
 
-    // EFFECTS: prints all completed activities and total XP; if none, prints a message.
+    // EFFECTS: prints all completed activities and total XP; if none, prints a
+    // message.
     private void listCompletedActivities() {
         List<LearningActivity> all = log.getActivities();
         if (all.isEmpty()) {
@@ -89,7 +118,7 @@ public class LearnApp {
     private void browseTopics() {
         if (questions.isEmpty()) {
             System.out.println("No topics available.");
-            return;    
+            return;
         }
 
         ArrayList<String> topics = new ArrayList<>();
@@ -118,7 +147,6 @@ public class LearnApp {
         }
         return c;
     }
-
 
     // MODIFIES: this (log, profile)
     // EFFECTS: asks one question end-to-end using helper methods (≤25 lines)
@@ -168,7 +196,8 @@ public class LearnApp {
 
     // REQUIRES: topics built from bank
     // MODIFIES: nothing
-    // EFFECTS: returns a question matching user-picked topic, or first question on invalid/empty pick
+    // EFFECTS: returns a question matching user-picked topic, or first question on
+    // invalid/empty pick
     private Question chooseQuestion(ArrayList<String> topics) {
         String pick = prompt("Pick a topic number (or press Enter to skip): ").trim();
         if (pick.isEmpty() || topics.isEmpty()) {
@@ -233,13 +262,12 @@ public class LearnApp {
         }
     }
 
-    //Question bank
+    // Question bank
     private void pullQuestions() {
         questions.clear();
 
         // Geography
-        String geoPass =
-                "Canada is a country in North America. "
+        String geoPass = "Canada is a country in North America. "
                 + "Its federal capital is known for Parliament Hill and the Rideau Canal. "
                 + "Their capital city is Ottawa.";
         questions.add(new Question("What is the capital of Canada?", "Ottawa", "Geography", 2, geoPass));
@@ -273,6 +301,45 @@ public class LearnApp {
             return Integer.parseInt(s.trim());
         } catch (Exception e) {
             return 0;
+        }
+    }
+
+    // EFFECTS: returns a snapshot of the current program state containing
+    // the user's profile and performance log
+    private LearnState snapshot() {
+        return new LearnState(profile, log);
+    }
+
+    // MODIFIES: file system
+    // EFFECTS:  saves the current LearnState to SAVE_FILE and
+    // prints confirmation if successful, otherwise prints an error
+    // message if saving fails
+    private void saveState() {
+        try {
+            JsonWriter w = new JsonWriter(SAVE_FILE);
+            w.open();
+            w.write(snapshot());
+            w.close();
+            System.out.println("Saved to " + SAVE_FILE);
+        } catch (Exception e) {
+            System.out.println("Save failed: " + e.getMessage());
+        }
+    }
+
+    // MODIFIES: this, profile, log
+    // EFFECTS: loads LearnState from SAVE_FILE and replaces this profile and log
+    // with the loaded data; prints confirmation if successful,
+    // otherwise prints an error message if loading fails.
+    private void loadState() {
+        try {
+            LearnState s = new JsonReader(SAVE_FILE).read();
+            profile.setLevel(s.getUserProfile().getLevel());
+            profile.setXp(s.getUserProfile().getXp());
+            log.getActivities().clear();
+            log.getActivities().addAll(s.getPerformanceLog().getActivities());
+            System.out.println("Loaded from " + SAVE_FILE);
+        } catch (Exception e) {
+            System.out.println("Load failed: " + e.getMessage());
         }
     }
 
