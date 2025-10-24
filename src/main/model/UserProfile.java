@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 // Represents the user's progression (level and XP)
 // Threshold for levelling up will increase as their level increases
 
@@ -46,6 +48,10 @@ public class UserProfile {
     // determines the XP threshold for a given level
     public int thresholdFor(int lvl) {
         return lvl * 100;
+    }
+
+    public JSONObject toJson() {
+        return null;
     }
 
 }

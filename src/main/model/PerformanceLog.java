@@ -3,6 +3,8 @@ package model;
 
 import java.util.*;
 
+import org.json.JSONObject;
+
 // Collects LearningActivity objects and provides stats, such as totalXp
 
 public class PerformanceLog {
@@ -56,6 +58,10 @@ public class PerformanceLog {
             }
         }
         return out;
+    }
+
+    public JSONObject toJson() {
+        return null;
     }
 
 }

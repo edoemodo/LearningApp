@@ -1,5 +1,7 @@
 package model;
 
+import org.json.JSONObject;
+
 //This class represents a learning activity a user completes (can be a quiz, reading, flashcards).
 
 
@@ -123,6 +125,10 @@ public class LearningActivity {
         }
         return (int) Math.round(baseScore * multiplier) + bonus;
 
+    }
+
+    public JSONObject toJson() {
+        return null;
     }
 
     
