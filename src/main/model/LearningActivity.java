@@ -128,7 +128,13 @@ public class LearningActivity {
     }
 
     public JSONObject toJson() {
-        return null;
+        JSONObject o = new JSONObject();
+        o.put("title", getTitle());
+        o.put("topic", getTopic());
+        o.put("difficulty", getDifficulty());
+        o.put("score", getScore());
+        o.put("maxScore", getMaxScore());
+        return o;
     }
 
     

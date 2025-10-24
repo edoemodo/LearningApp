@@ -43,11 +43,6 @@ public class TestPerformanceLog {
         assertSame(a2, view.get(1));
     }
 
-    @Test
-    void testAddActivityNull() {
-        testPerformanceLog.addActivity(null); 
-        assertEquals(0, testPerformanceLog.size());
-    }
 
     @Test
     void testTotalXp() {

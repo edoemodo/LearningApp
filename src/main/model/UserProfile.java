@@ -24,6 +24,15 @@ public class UserProfile {
         return xp; 
     }
 
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public void setXp(int xp) {
+        this.xp = xp;
+    }
+
+
     // REQUIRES: deltaXp >= 0.
     // MODIFIES: this
     // EFFECTS: adds XP and performs level-ups
@@ -51,7 +60,10 @@ public class UserProfile {
     }
 
     public JSONObject toJson() {
-        return null;
+        JSONObject o = new JSONObject();
+        o.put("level", getLevel());
+        o.put("xp", getXp());
+        return o;
     }
 
 }

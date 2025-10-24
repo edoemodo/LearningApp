@@ -3,16 +3,17 @@ package model;
 
 import java.util.*;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 // Collects LearningActivity objects and provides stats, such as totalXp
 
 public class PerformanceLog {
-    private List<LearningActivity> activities;
+    private final List<LearningActivity> activities = new ArrayList<>();
 
     // EFFECTS: constructs an empty performance log. */
     public PerformanceLog() {
-        this.activities = new ArrayList<>();
+        
     }
 
     //EFFECTS: returns a view of all activities ordered by insertion
@@ -20,15 +21,10 @@ public class PerformanceLog {
         return activities;
     }
     
-    // REQUIRES: activity != null.
     // MODIFIES: this
     // EFFECTS: adds the activity to the end of the log.   
     public void addActivity(LearningActivity activity) {
-        if (activity == null) {
-            System.out.println("Activity cannot be null");
-        } else {
-            activities.add(activity);
-        }
+        activities.add(activity);
         
     }
 
@@ -61,7 +57,13 @@ public class PerformanceLog {
     }
 
     public JSONObject toJson() {
-        return null;
+        JSONArray arr = new JSONArray();
+        for (LearningActivity a : activities) {      
+            arr.put(a.toJson());                     
+        }
+        JSONObject o = new JSONObject();
+        o.put("learningActivities", arr);
+        return o;
     }
 
 }

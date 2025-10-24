@@ -13,12 +13,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 @ExcludeFromJacocoGeneratedReport
-class JsonReaderTest {
+class TestJsonReader {
 
     @Test
-    void testReaderNonExistentFile() {
+    public void testReaderNonExistentFile() {
         JsonReader reader = new JsonReader("./data/noSuchFile.json");
         try {
             reader.read();
@@ -69,6 +68,8 @@ class JsonReaderTest {
             fail("Unexpected exception: " + e.getClass().getSimpleName());
         }
     }
+
+    
 
     private void checkActivity(String title, String topic, int difficulty, int score, int maxScore,
                                LearningActivity a) {

@@ -1,10 +1,16 @@
 package persistence;
 
 import model.LearnState;
+import org.json.JSONObject;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+
 
 // Represents a writer that writes JSON representation of workroom to file
 public class JsonWriter {
-    private final String destination;
+    private PrintWriter writer;
+    private String destination;
     
     // REQUIRES: destination is a valid relative path within ./data
     // MODIFIES: this
@@ -17,29 +23,31 @@ public class JsonWriter {
     // MODIFIES: this
     // EFFECTS:  opens the underlying writer; throws if cannot open
      
-    public void open() throws Exception {
-        //stub
+    public void open() throws FileNotFoundException {
+        writer = new PrintWriter(destination);
     }
 
     // REQUIRES: open() has been called; state != null; state.toJson() valid
     // MODIFIES: this, file at destination
     // EFFECTS:  writes JSON for state to the file (pretty-printed)
-    public void write(LearnState state) {
-        // stub
+    public void write(LearnState ls) {
+        JSONObject json = ls.toJson();
+        saveToFile(json.toString()); // compact (one-line) JSON, just like the sample app
     }
     
-    // REQUIRES: open() has been called
     // MODIFIES: this
     // EFFECTS:  closes the writer
-
     public void close() {
-        // stub
+        writer.close();
     }
 
-    // REQUIRES: nothing
-    // MODIFIES: nothing
+    // EFFECTS: writes string to file
+    private void saveToFile(String json) {
+        writer.print(json);
+    }
+
+
     // EFFECTS:  returns the destination path
-     
     public String getDestination() {
         return destination;
     }

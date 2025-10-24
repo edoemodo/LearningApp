@@ -14,11 +14,10 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExcludeFromJacocoGeneratedReport
-public class TestJsonWriter {
-class JsonWriterTest {
+class TestJsonWriter {
 
     @Test
-    void testWriterInvalidFile() {
+    public void testWriterInvalidFile() {
         try {
             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
             writer.open();
@@ -60,8 +59,10 @@ class JsonWriterTest {
         try {
             UserProfile profile = new UserProfile();
             PerformanceLog log = new PerformanceLog();
-            log.addActivity(new LearningActivity("What is the capital of Canada?", "Geography", 2, 1, 1));
-            log.addActivity(new LearningActivity("Derivative of x^2?", "Calculus", 3, 1, 1));
+            log.addActivity(new LearningActivity("What is the capital of Canada?", "Geography", 1, 1, 2));
+            log.addActivity(new LearningActivity("Derivative of x^2?", "Calculus", 1, 1, 3));
+
+
             LearnState state = new LearnState(profile, log);
 
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralLearnState.json");
@@ -87,6 +88,9 @@ class JsonWriterTest {
         }
     }
 
+
+
+
     private void checkActivity(String title, String topic, int difficulty, int score, int maxScore,
                                LearningActivity activity) {
         assertEquals(title, activity.getTitle());
@@ -95,5 +99,7 @@ class JsonWriterTest {
         assertEquals(score, activity.getScore());
         assertEquals(maxScore, activity.getMaxScore());
     }
+
+
 }
-}
+

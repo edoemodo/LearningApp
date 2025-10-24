@@ -30,7 +30,10 @@ public class LearnState implements Writable  {
 
     // EFFECTS: returns JSONObject with userProfile and performanceLog
     public JSONObject toJson() {
-        return null;
+        JSONObject root = new JSONObject();
+        root.put("userProfile", userProfile.toJson());      
+        root.put("performanceLog", performanceLog.toJson());
+        return root;
     }
 
 
