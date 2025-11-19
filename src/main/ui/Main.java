@@ -6,6 +6,6 @@ public class Main {
     
     @ExcludeFromJacocoGeneratedReport
     public static void main(String[] args) throws Exception {
-        new LearnApp().run();
+        LearnAppGUI.main(args);
     }
 }
