@@ -32,3 +32,28 @@ This project appeals to me as I often find myself struggling to focus on my read
 
 - As a user, I want to have the option to save my current learning progress and user profile to a file.
 - As a user, I want to have the option to load my previous learning progress and user profile so I can resume where I left off.
+
+## Instructions for End User
+
+- **View completed learning activities:**  
+    All learning activities you have completed (each answered question) are displayed in the **center panel** of the application window. This list updates automatically whenever you complete a new question.
+
+- **Add a new LearningActivity (first required action):**  
+    To answer a new question and add a completed activity to your log, click the **“Answer a Question”** button at the bottom of the window. you will be prompted to choose a topic, optionally read a passage, and submit your answer. Once submitted, the activity is recorded in your **PerformanceLog**, and your XP and level are updated.
+
+- **Filter existing LearningActivities (second required action):**  
+    To view only a subset of your recorded activities, click the **“Filter by Topic”** button. A list of topics will appear and selecting one will show only the activities matching that topic.
+
+- **Visual Component:**  
+    The visual statistics panel is located along the **right side** of the window.  
+    This panel includes:
+    - **Total number of completed activities**  
+    - **Total XP earned**  
+    - **A progress bar** showing how close you are to reaching the next user level  
+
+- **Save the application state:**  
+    You can save your progress at any time by opening the **File** menu at the top of the window and selecting **“Save.”**  
+
+- **Load the application state:**  
+    To reload previously saved progress, open the **File** menu and select **“Load.”**  
+    This restores your UserProfile and all completed learning activities from the save file.
