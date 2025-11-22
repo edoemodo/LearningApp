@@ -35,24 +35,24 @@ public class LearnAppGUI extends JFrame {
     private final DefaultListModel<String> activityListModel;
     private final JList<String> activityList;
     private final JLabel profileLabel;
-    private final StatsPanel statsPanel; 
+    private final StatsPanel statsPanel;
 
     // EFFECTS: constructs the GUI, initializing model, persistence, and components
     public LearnAppGUI() {
         super("Gamified Learning App");
 
-        this.log = new PerformanceLog();
-        this.profile = new UserProfile();
-        this.questions = new ArrayList<>();
-        pullQuestions(); // same question bank as console app
+        log = new PerformanceLog();
+        profile = new UserProfile();
+        questions = new ArrayList<>();
+        pullQuestions();
 
-        this.jsonReader = new JsonReader(SAVE_FILE);
-        this.jsonWriter = new JsonWriter(SAVE_FILE);
+        jsonReader = new JsonReader(SAVE_FILE);
+        jsonWriter = new JsonWriter(SAVE_FILE);
 
-        this.activityListModel = new DefaultListModel<>();
-        this.activityList = new JList<>(activityListModel);
-        this.profileLabel = new JLabel();
-        this.statsPanel = new StatsPanel();
+        activityListModel = new DefaultListModel<>();
+        activityList = new JList<>(activityListModel);
+        profileLabel = new JLabel();
+        statsPanel = new StatsPanel();
 
         initFrame();
         initMenuBar();
@@ -95,16 +95,13 @@ public class LearnAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: lays out profile label, activity list, buttons, and stats panel
     private void initMainLayout() {
-        // top: profile summary
         profileLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         add(profileLabel, BorderLayout.NORTH);
 
-        // center: list of completed learning activities (Xs in Y)
         activityList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scrollPane = new JScrollPane(activityList);
         add(scrollPane, BorderLayout.CENTER);
 
-        // south: buttons for answering questions and filtering
         JPanel buttonPanel = new JPanel();
 
         JButton answerButton = new JButton("Answer a Question");
@@ -119,10 +116,8 @@ public class LearnAppGUI extends JFrame {
         buttonPanel.add(answerButton);
         buttonPanel.add(filterButton);
         buttonPanel.add(showAllButton);
-
         add(buttonPanel, BorderLayout.SOUTH);
 
-        // east: visual component (simple bar chart of stats)
         statsPanel.setPreferredSize(new Dimension(220, 0));
         add(statsPanel, BorderLayout.EAST);
     }
@@ -137,7 +132,7 @@ public class LearnAppGUI extends JFrame {
             activityListModel.addElement(formatActivity(idx, a));
             idx++;
         }
-        statsPanel.repaint();
+        statsPanel.updateStats(); // <- was statsPanel.repaint();
     }
 
     // EFFECTS: returns formatted string describing one learning activity
@@ -160,41 +155,54 @@ public class LearnAppGUI extends JFrame {
     // QUESTION ANSWERING LOGIC
 
     // MODIFIES: this, log, profile
-    // EFFECTS: runs a single Q&A session: pick topic via buttons, show passage,
-    // ask, grade, update XP/log
+    // EFFECTS: runs a single Q&A session: choose a question then run the session
     private void answerAQuestion() {
+        Question chosen = prepareQuestionForSession();
+        if (chosen == null) {
+            return;
+        }
+        runQuestionSession(chosen);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: chooses a question based on topic buttons; returns null if user
+    // cancels
+    private Question prepareQuestionForSession() {
         if (questions.isEmpty()) {
             showInfo("No questions available.");
-            return;
+            return null;
         }
 
         ArrayList<String> topics = buildTopicList();
         if (topics.isEmpty()) {
             showInfo("No topics available.");
-            return;
+            return null;
         }
 
         String chosenTopic = pickTopicWithButtons(topics);
         if (chosenTopic == null) {
-            return;
+            return null;
         }
 
         Question chosen = chooseQuestionByTopic(chosenTopic);
-        if (chosen == null) {
-            if (questions.isEmpty()) {
-                showInfo("No questions available.");
-                return;
-            }
+        if (chosen == null && !questions.isEmpty()) {
             chosen = questions.get(0);
         }
+        if (chosen == null) {
+            showInfo("No questions available.");
+        }
+        return chosen;
+    }
 
+    // MODIFIES: this, log, profile
+    // EFFECTS: shows passage, asks and grades, updates XP/log, refreshes UI
+    private void runQuestionSession(Question chosen) {
         showPassageIfAny(chosen);
         int earned = askAndGrade(chosen);
         log.addActivity(chosen);
         profile.gainXp(earned);
         giveFeedback(chosen, earned);
         offerReread(chosen);
-
         refreshActivityList();
         updateProfileLabel();
     }
@@ -209,47 +217,6 @@ public class LearnAppGUI extends JFrame {
             }
         }
         return topics;
-    }
-
-    // EFFECTS: counts questions in the bank for a given topic
-    private int countQuestionsFor(String topic) {
-        int c = 0;
-        for (Question q : questions) {
-            if (q.getTopic().equalsIgnoreCase(topic)) {
-                c++;
-            }
-        }
-        return c;
-    }
-
-    // EFFECTS: returns a chosen question based on user input (or first question as
-    // fallback)
-    private Question chooseQuestion(ArrayList<String> topics, String input) {
-        if (topics.isEmpty()) {
-            return questions.isEmpty() ? null : questions.get(0);
-        }
-
-        if (input == null) { // user cancelled dialog
-            return null;
-        }
-
-        String pick = input.trim();
-        if (pick.isEmpty()) {
-            return questions.get(0);
-        }
-
-        int idx = parseIntOrZero(pick);
-        if (idx >= 1 && idx <= topics.size()) {
-            String chosenTopic = topics.get(idx - 1);
-            for (Question q : questions) {
-                if (q.getTopic().equalsIgnoreCase(chosenTopic)) {
-                    return q;
-                }
-            }
-        }
-
-        showInfo("Invalid choice; using first question.");
-        return questions.get(0);
     }
 
     // EFFECTS: shows passage in a scrollable dialog if present
@@ -273,7 +240,7 @@ public class LearnAppGUI extends JFrame {
     }
 
     // MODIFIES: q
-    // EFFECTS: asks the question, grades it, returns earned XP 
+    // EFFECTS: asks the question, grades it, returns earned XP
     private int askAndGrade(Question q) {
         String submitted = JOptionPane.showInputDialog(
                 this,
@@ -282,7 +249,6 @@ public class LearnAppGUI extends JFrame {
                 JOptionPane.QUESTION_MESSAGE);
 
         if (submitted == null) {
-            // treat cancel as no answer; keep score = 0 and XP = 0
             q.setScore(0);
             q.setMaxScore(1);
             return 0;
@@ -322,8 +288,6 @@ public class LearnAppGUI extends JFrame {
     }
 
     // FILTERING ACTIVITIES BY TOPIC
-
-    // MODIFIES: this
     // EFFECTS: asks user to pick a topic, then shows only activities with that
     // topic
     private void filterByTopic() {
@@ -333,20 +297,39 @@ public class LearnAppGUI extends JFrame {
             return;
         }
 
-        ArrayList<String> topics = new ArrayList<>();
-        for (LearningActivity a : all) {
-            String t = a.getTopic();
-            if (!containsIgnoreCase(topics, t)) {
-                topics.add(t);
-            }
-        }
-
+        ArrayList<String> topics = buildActivityTopics(all);
         if (topics.isEmpty()) {
             showInfo("No topics available in the activity log.");
             return;
         }
 
-        String chosen = (String) JOptionPane.showInputDialog(
+        String chosen = chooseFilterTopic(topics);
+        if (chosen == null) {
+            return;
+        }
+
+        updateListWithFilteredTopic(chosen);
+    }
+
+    // REQUIRES: activities not null
+    // EFFECTS: builds and returns unique topic list from activities
+    private ArrayList<String> buildActivityTopics(List<LearningActivity> activities) {
+        ArrayList<String> topics = new ArrayList<>();
+        for (LearningActivity a : activities) {
+            String t = a.getTopic();
+            if (!containsIgnoreCase(topics, t)) {
+                topics.add(t);
+            }
+        }
+        return topics;
+    }
+
+    // REQUIRES: topics not empty
+    // MODIFIES: this
+    // EFFECTS: shows a chooser dialog and returns selected topic, or null if
+    // cancelled
+    private String chooseFilterTopic(List<String> topics) {
+        Object selection = JOptionPane.showInputDialog(
                 this,
                 "Choose a topic to filter:",
                 "Filter by Topic",
@@ -354,19 +337,23 @@ public class LearnAppGUI extends JFrame {
                 null,
                 topics.toArray(),
                 topics.get(0));
-
-        if (chosen == null) {
-            return; // user cancelled
+        if (selection == null) {
+            return null;
         }
+        return selection.toString();
+    }
 
+    // MODIFIES: this
+    // EFFECTS: updates the list model to show only activities with given topic
+    private void updateListWithFilteredTopic(String topic) {
         activityListModel.clear();
-        List<LearningActivity> filtered = log.filterByTopic(chosen);
+        List<LearningActivity> filtered = log.filterByTopic(topic);
         int idx = 1;
         for (LearningActivity a : filtered) {
             activityListModel.addElement(formatActivity(idx, a));
             idx++;
         }
-        statsPanel.repaint();
+        statsPanel.updateStats(); // <- was statsPanel.repaint();
     }
 
     // SAVING AND LOADING
@@ -410,21 +397,20 @@ public class LearnAppGUI extends JFrame {
     private void pullQuestions() {
         questions.clear();
 
-        // Geography
         String geoPass = "Canada is a country in North America. "
                 + "Its federal capital is known for Parliament Hill and the Rideau Canal. "
                 + "Their capital city is Ottawa.";
-        questions.add(new Question("What is the capital of Canada?", "Ottawa", "Geography", 2, geoPass));
+        questions.add(new Question("What is the capital of Canada?",
+                "Ottawa", "Geography", 2, geoPass));
         questions.add(new Question("Capital of Japan?", "Tokyo", "Geography", 2));
 
-        // Calculus
-        String calcPass = "Recall: The derivative of x^n is n*x^(n-1). This is called the power rule.";
+        String calcPass = "Recall: The derivative of x^n is n*x^(n-1). "
+                + "This is called the power rule.";
         questions.add(new Question("Derivative of x^2?", "2x", "Calculus", 3, calcPass));
         questions.add(new Question("Integral of 2x dx?", "x^2 + C", "Calculus", 3));
     }
 
     // SMALL HELPERS
-
     // EFFECTS: returns true if list contains value ignoring case
     private boolean containsIgnoreCase(ArrayList<String> list, String value) {
         for (String s : list) {
@@ -433,15 +419,6 @@ public class LearnAppGUI extends JFrame {
             }
         }
         return false;
-    }
-
-    // EFFECTS: parses s to int, or returns 0 on failure
-    private int parseIntOrZero(String s) {
-        try {
-            return Integer.parseInt(s.trim());
-        } catch (Exception e) {
-            return 0;
-        }
     }
 
     // EFFECTS: shows an informational dialog with the given message
@@ -458,19 +435,36 @@ public class LearnAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: shows a dialog with one button per topic;
     // returns the chosen topic string, or null if user cancels/closes
-    private String pickTopicWithButtons(java.util.List<String> topics) {
+    private String pickTopicWithButtons(List<String> topics) {
         final String[] result = { null };
 
         JDialog dialog = new JDialog(this, "Choose Topic", true);
         dialog.setLayout(new BorderLayout());
 
+        dialog.add(buildTopicLabel(), BorderLayout.NORTH);
+        dialog.add(buildTopicButtonsPanel(topics, result, dialog), BorderLayout.CENTER);
+        dialog.add(buildTopicCancelPanel(result, dialog), BorderLayout.SOUTH);
+
+        dialog.pack();
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+
+        return result[0];
+    }
+
+    // EFFECTS: returns label used at top of topic dialog
+    private JLabel buildTopicLabel() {
         JLabel label = new JLabel("Choose a topic:", SwingConstants.CENTER);
         label.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        dialog.add(label, BorderLayout.NORTH);
+        return label;
+    }
 
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setLayout(new GridLayout(0, 1, 5, 5));
-
+    // REQUIRES: topics not null; result length >= 1
+    // MODIFIES: result, dialog
+    // EFFECTS: returns panel with one button per topic; clicking sets result and
+    // closes dialog
+    private JPanel buildTopicButtonsPanel(List<String> topics, String[] result, JDialog dialog) {
+        JPanel buttonsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         for (String topic : topics) {
             JButton btn = new JButton(topic);
             btn.addActionListener(e -> {
@@ -479,9 +473,13 @@ public class LearnAppGUI extends JFrame {
             });
             buttonsPanel.add(btn);
         }
+        return buttonsPanel;
+    }
 
-        dialog.add(buttonsPanel, BorderLayout.CENTER);
-
+    // REQUIRES: result length >= 1
+    // MODIFIES: result, dialog
+    // EFFECTS: returns panel with a Cancel button that closes dialog with null
+    private JPanel buildTopicCancelPanel(String[] result, JDialog dialog) {
         JButton cancel = new JButton("Cancel");
         cancel.addActionListener(e -> {
             result[0] = null;
@@ -489,13 +487,7 @@ public class LearnAppGUI extends JFrame {
         });
         JPanel south = new JPanel();
         south.add(cancel);
-        dialog.add(south, BorderLayout.SOUTH);
-
-        dialog.pack();
-        dialog.setLocationRelativeTo(this);
-        dialog.setVisible(true);
-
-        return result[0];
+        return south;
     }
 
     // EFFECTS: returns the first question matching chosenTopic (case-insensitive),
@@ -513,41 +505,80 @@ public class LearnAppGUI extends JFrame {
     }
 
     // STATS CHART
+
     private class StatsPanel extends JPanel {
 
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
+        private final JLabel activitiesLabel;
+        private final JLabel totalXpLabel;
+        private final JProgressBar xpBar;
+
+        // MODIFIES: this
+        // EFFECTS: constructs a panel showing counters and an XP progress bar
+        StatsPanel() {
+            setLayout(new GridLayout(0, 1, 2, 5));
+            setBorder(BorderFactory.createEmptyBorder(5, 10, 10, 10));
+
+            Font bold = getBoldFont();
+
+            JLabel title = new JLabel("User statistics", SwingConstants.CENTER);
+            title.setFont(bold);
+
+            activitiesLabel = new JLabel();
+            activitiesLabel.setFont(bold);
+
+            totalXpLabel = new JLabel();
+            totalXpLabel.setFont(bold);
+
+            JLabel xpTextLabel = new JLabel("XP progress to next level:", SwingConstants.CENTER);
+            xpTextLabel.setFont(bold);
+
+            xpBar = new JProgressBar(0, 100);
+            xpBar.setStringPainted(true);
+
+            add(title);
+            add(activitiesLabel);
+            add(totalXpLabel);
+            add(xpTextLabel);
+            add(xpBar);
+
+            updateStats();
+        }
+
+        // EFFECTS: returns a bold font based on the panel's current font / UI defaults
+        private Font getBoldFont() {
+            Font base = getFont();
+            if (base == null) {
+                base = UIManager.getFont("Label.font");
+            }
+            if (base == null) {
+                base = new Font("SansSerif", Font.PLAIN, 12);
+            }
+            return base.deriveFont(Font.BOLD);
+        }
+
+        // MODIFIES: this
+        // EFFECTS: updates labels and XP bar based on current log/profile
+        void updateStats() {
             int numActivities = log.size();
             int totalXp = log.totalXp();
 
-            int width = getWidth();
-            int height = getHeight();
-            int margin = 30;
+            int threshold = profile.thresholdFor(profile.getLevel());
+            int xpToNext = profile.xpToNextLevel();
+            int currentInLevel = threshold - xpToNext;
 
-            g.drawString("Stats", margin, margin);
+            int percent = (int) Math.round(
+                    (currentInLevel / (double) threshold) * 100.0);
 
-            int barWidth = (width - 3 * margin) / 2;
-            int maxBarHeight = Math.max(10, height - 2 * margin);
+            activitiesLabel.setText("Total activities completed: " + numActivities);
+            totalXpLabel.setText("Total XP earned: " + totalXp);
 
-            int maxValue = Math.max(1, Math.max(numActivities, totalXp));
-            int actBarHeight = (int) ((numActivities / (double) maxValue) * maxBarHeight);
-            int xpBarHeight = (int) ((totalXp / (double) maxValue) * maxBarHeight);
+            xpBar.setValue(percent);
+            xpBar.setString(percent + "% of level " + profile.getLevel());
 
-            int baseY = height - margin;
-
-            int actX = margin;
-            g.fillRect(actX, baseY - actBarHeight, barWidth, actBarHeight);
-            g.drawString("#Activities: " + numActivities, actX, baseY + 15);
-
-            int xpX = margin * 2 + barWidth;
-            g.fillRect(xpX, baseY - xpBarHeight, barWidth, xpBarHeight);
-            g.drawString("Total XP: " + totalXp, xpX, baseY + 15);
+            revalidate();
+            repaint();
         }
     }
 
-    // EFFECTS: launches the GUI on the Swing event dispatch thread
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(LearnAppGUI::new);
-    }
+
 }
