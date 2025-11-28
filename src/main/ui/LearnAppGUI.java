@@ -15,12 +15,19 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.awt.event.WindowEvent;
+
+import model.Event;
+import model.EventLog;
+
+import java.awt.event.WindowListener;
+
 // GUI for the Gamified Learning App.
 // Shows completed activities, lets the user answer questions,
 // filter activities by topic, and save/load state.
 
 @ExcludeFromJacocoGeneratedReport
-public class LearnAppGUI extends JFrame {
+public class LearnAppGUI extends JFrame implements WindowListener {
 
     private static final String SAVE_FILE = "./data/learn_state.json";
 
@@ -62,12 +69,14 @@ public class LearnAppGUI extends JFrame {
         updateProfileLabel();
 
         setVisible(true);
+
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(this);
     }
 
     // MODIFIES: this
     // EFFECTS: configures top-level frame properties
     private void initFrame() {
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(900, 500);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -504,6 +513,52 @@ public class LearnAppGUI extends JFrame {
         return null;
     }
 
+    // TASK 2 of PHASE 4
+
+    // EFFECTS: prints all logged events to console, then exits the app
+    private void printEventLogAndExit() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
+        }
+        dispose();
+        System.exit(0);
+    }
+
+    @Override
+    public void windowClosing(WindowEvent e) {
+        printEventLogAndExit();
+    }
+
+    @Override
+    public void windowOpened(WindowEvent e) {
+        // not used
+    }
+
+    @Override
+    public void windowClosed(WindowEvent e) {
+        // not used
+    }
+
+    @Override
+    public void windowIconified(WindowEvent e) {
+        // not used
+    }
+
+    @Override
+    public void windowDeiconified(WindowEvent e) {
+        // not used
+    }
+
+    @Override
+    public void windowActivated(WindowEvent e) {
+        // not used
+    }
+
+    @Override
+    public void windowDeactivated(WindowEvent e) {
+        // not used
+    }
+
     // STATS CHART
 
     private class StatsPanel extends JPanel {
@@ -578,6 +633,7 @@ public class LearnAppGUI extends JFrame {
             revalidate();
             repaint();
         }
+
     }
 
 
