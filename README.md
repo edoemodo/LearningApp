@@ -68,3 +68,9 @@ Thu Nov 27 21:30:12 PST 2025
 Activity added: "Q: Derivative of x^2?" [topic=Calculus, score=1/1, difficulty=3]
 Thu Nov 27 21:30:12 PST 2025
 User gained 135 XP (level 1, 0 XP → level 2, 35 XP).
+
+## Phase 4: Task 3
+
+If given more time, an improvement I would make is to refactor LearnAppGUI so that it has fewer responsibilities. It currently handles UI drawing, event handling, model updates, filtering, and persistence. Splitting this into smaller helper classes would make the architecture of the project much cleaner with better coupling and cohesion. This would also make the GUI class easier to maintain.
+
+I would also consider refining the design of the LearningActivity classes by creating a clearer abstraction for different learning activities. For example, introducing an abstract superclass or interface for all activity types would make the hierarchy clearer (At this moment, it does not make sense for one to instantiate a LearningActivity, as it is a "category" as opposed to an actual Activity that a user can interact with). These changes would make the project more modular and easier to update.
