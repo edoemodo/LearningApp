@@ -57,3 +57,14 @@ This project appeals to me as I often find myself struggling to focus on my read
 - **Load the application state:**  
     To reload previously saved progress, open the **File** menu and select **“Load.”**  
     This restores your UserProfile and all completed learning activities from the save file.
+
+
+## Phase 4: Task 2
+Sample of events that occur during a program run:
+
+Thu Nov 27 21:30:12 PST 2025
+Question answered (correct): "Derivative of x^2?"; earned XP = 135
+Thu Nov 27 21:30:12 PST 2025
+Activity added: "Q: Derivative of x^2?" [topic=Calculus, score=1/1, difficulty=3]
+Thu Nov 27 21:30:12 PST 2025
+User gained 135 XP (level 1, 0 XP → level 2, 35 XP).

@@ -22,10 +22,16 @@ public class PerformanceLog {
     }
     
     // MODIFIES: this
-    // EFFECTS: adds the activity to the end of the log.   
+    // EFFECTS: adds the activity to the end of the log and logs the event. 
     public void addActivity(LearningActivity activity) {
         activities.add(activity);
-        
+
+        // When an activity is added, a log is added
+        EventLog.getInstance().logEvent(
+                new Event("Activity added: \"" + activity.getTitle()
+                        + "\" [topic=" + activity.getTopic()
+                        + ", score=" + activity.getScore() + "/" + activity.getMaxScore()
+                        + ", difficulty=" + activity.getDifficulty() + "]"));
     }
 
     // EFFECTS: returns number of activities in the log.

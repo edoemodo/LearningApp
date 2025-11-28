@@ -41,12 +41,20 @@ public class UserProfile {
             System.out.println("XP cannot be negative");
             return;
         }
+
+        int beforeLevel = level;
+        int beforeXp = xp;
+
         xp += deltaXp;
-        
         while (xp >= thresholdFor(level)) {
             xp -= thresholdFor(level);
             level += 1;
         }
+
+        EventLog.getInstance().logEvent(
+                new Event("User gained " + deltaXp + " XP ("
+                        + "level " + beforeLevel + ", " + beforeXp + " XP"
+                        + " → level " + level + ", " + xp + " XP)."));
     }
 
     // EFFECTS: returns XP needed to reach the next level from current state. 
